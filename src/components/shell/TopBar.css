@@ -174,3 +174,13 @@
   .aied-topbar__brand { min-width: 56px; }
   .aied-topbar__search { display: none; }
 }
+
+/* Narrow screens: tabs scroll sideways instead of clipping. */
+@media (max-width: 840px) {
+  .aied-topbar__tabs { overflow-x: auto; scrollbar-width: none; min-width: 0; flex: 1 1 auto; }
+  .aied-topbar__tabs::-webkit-scrollbar { display: none; }
+  .aied-topbar__tab { white-space: nowrap; flex: 0 0 auto; }
+}
+@media (max-width: 600px) {
+  .aied-topbar__actions > :not(.aied-topbar__avatar) { display: none; }
+}

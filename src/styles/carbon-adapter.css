@@ -273,3 +273,94 @@ body {
 .aied-themed .confidence-high   { color: var(--aied-confidence-high); }
 .aied-themed .confidence-medium { color: var(--aied-confidence-moderate); }
 .aied-themed .confidence-low    { color: var(--aied-confidence-low); }
+
+/* ─────────────────────────────────────────────────────────────────────────
+   Journal direction (2026-12): warm paper surface, ink text, serif display
+   type, one navy hue for every quantitative mark. Replaces the blue→purple
+   brand gradient, which read as a default product UI rather than a research
+   instrument. Strength ramp validated with the dataviz validator (ordinal,
+   single hue, monotone L, light end 2.02:1 on #fbfaf7).
+   ──────────────────────────────────────────────────────────────────────── */
+:root,
+.aied-themed {
+  --aied-font-display: "Source Serif 4", "Iowan Old Style", Charter, Georgia, serif;
+  --aied-paper: #fbfaf7;
+  --aied-paper-2: #f3f1ec;
+  --aied-ink: #1a1a18;
+  --aied-ink-2: #4f4d48;
+  --aied-rule: #d9d6ce;
+  --aied-rule-soft: #e6e3dc;
+  --aied-ink-accent: #184f95;
+  --aied-ink-accent-soft: #86b6ef;
+  --aied-cell-empty: #efede7;
+  --aied-ok-ink: #1d6b3a;
+  --aied-bad-ink: #a3261d;
+  --aied-warn-bg: #fbf3dc;
+  --aied-warn-line: #d9b44a;
+
+  --cds-background: var(--aied-paper);
+  --cds-layer-01: var(--aied-paper-2);
+  --cds-layer-02: #ffffff;
+  --cds-layer-hover-01: #ebe8e1;
+  --cds-layer-accent-01: #e6e3dc;
+  --cds-field-01: #f3f1ec;
+  --cds-text-primary: var(--aied-ink);
+  --cds-text-secondary: var(--aied-ink-2);
+  --cds-text-helper: #6b6862;
+  --cds-border-subtle-00: var(--aied-rule-soft);
+  --cds-border-subtle-01: var(--aied-rule);
+  --cds-border-strong-01: #8a867d;
+  --cds-link-primary: var(--aied-ink-accent);
+  --cds-link-primary-hover: #0d366b;
+  --cds-focus: var(--aied-ink-accent);
+  --cds-border-interactive: var(--aied-ink-accent);
+  --cds-background-brand: var(--aied-ink-accent);
+  --cds-button-primary: var(--aied-ink-accent);
+  --cds-button-primary-hover: #0d366b;
+  --cds-icon-interactive: var(--aied-ink-accent);
+
+  --aied-brand-from: var(--aied-ink-accent);
+  --aied-brand-to: var(--aied-ink-accent);
+  --aied-brand-gradient: var(--aied-ink-accent);
+  --aied-brand-gradient-soft: #eef3fa;
+
+  --aied-strength-no-data:     #e9e6df;
+  --aied-strength-emerging:    #86b6ef;
+  --aied-strength-developing:  #5598e7;
+  --aied-strength-established: #256abf;
+  --aied-strength-robust:      #0d366b;
+
+  --aied-elev-soft: 0 0 0 1px var(--aied-rule-soft);
+  --aied-elev-lifted: 0 1px 2px rgba(26, 26, 24, 0.08), 0 0 0 1px var(--aied-rule);
+
+  --background: var(--aied-paper);
+  --surface: #ffffff;
+  --surface-low: var(--aied-paper-2);
+  --surface-mid: var(--aied-paper-2);
+  --primary: var(--aied-ink-accent);
+  --secondary: #256abf;
+  --tertiary: var(--aied-ink-accent);
+  --tertiary-soft: var(--aied-ink-accent-soft);
+  --tile-high: var(--aied-strength-robust);
+  --tile-mid: var(--aied-strength-developing);
+  --tile-low: var(--aied-strength-emerging);
+  --tile-queued: var(--aied-strength-no-data);
+}
+
+.aied-themed h1,
+.aied-themed h2,
+.aied-inspector__state-name,
+.aied-pagehead__title,
+.aied-method__title,
+.aied-topbar__brand-title {
+  font-family: var(--aied-font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* Quiet the map backdrop: flat paper, hairline state borders, no glow. */
+.aied-themed .aied-map-ground { background: var(--aied-paper); }
+.aied-themed .map-state-group.selected .map-state-shape { filter: none; stroke: var(--aied-ink); stroke-width: 2.4; }
+.aied-themed .map-state-group.confidence-shift .map-state-shape,
+.aied-themed .map-state-group.playback-focus .map-state-shape { filter: none; }
+.aied-themed .map-state-group.pulse .map-state-shape { animation: none; }

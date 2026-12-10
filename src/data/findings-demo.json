@@ -1,0 +1,381 @@
+{
+ "dataset": "DEMO \u2014 placeholder values, not study results",
+ "is_demo": true,
+ "built_at": "2000-01-01T00:00:00",
+ "source": "Demo fixture. Real manuscript results load from data/private/aje-findings.json when present (gitignored).",
+ "workbook": "none",
+ "visibility": {
+  "searched": 1000,
+  "visible": 100,
+  "states": 10,
+  "by_locale": [
+   {
+    "locale": "city",
+    "visible": 40,
+    "n": 200
+   },
+   {
+    "locale": "suburb",
+    "visible": 30,
+    "n": 250
+   },
+   {
+    "locale": "town",
+    "visible": 15,
+    "n": 250
+   },
+   {
+    "locale": "rural",
+    "visible": 15,
+    "n": 300
+   }
+  ],
+  "by_enrollment_quartile": [
+   {
+    "q": 1,
+    "visible": 10,
+    "n": 250
+   },
+   {
+    "q": 2,
+    "visible": 20,
+    "n": 250
+   },
+   {
+    "q": 3,
+    "visible": 30,
+    "n": 250
+   },
+   {
+    "q": 4,
+    "visible": 40,
+    "n": 250
+   }
+  ],
+  "by_poverty_quartile": [
+   {
+    "q": 1,
+    "visible": 40,
+    "n": 250
+   },
+   {
+    "q": 2,
+    "visible": 30,
+    "n": 250
+   },
+   {
+    "q": 3,
+    "visible": 20,
+    "n": 250
+   },
+   {
+    "q": 4,
+    "visible": 10,
+    "n": 250
+   }
+  ]
+ },
+ "model": {
+  "label": "Demo model (placeholder)",
+  "n": 900,
+  "visible": 90,
+  "states": 9,
+  "terms": [
+   {
+    "term": "log2enr",
+    "label": "Enrollment (doubling)",
+    "or_": 1.5,
+    "lo": 1.3,
+    "hi": 1.7
+   },
+   {
+    "term": "admin_log2p1",
+    "label": "Administrators per 1,000 (doubling)",
+    "or_": 1.2,
+    "lo": 1.0,
+    "hi": 1.4
+   },
+   {
+    "term": "spending_log2_10k",
+    "label": "Per-pupil spending (doubling)",
+    "or_": 1.1,
+    "lo": 0.8,
+    "hi": 1.5
+   },
+   {
+    "term": "poverty_10pp",
+    "label": "Child poverty (+10 pp)",
+    "or_": 0.8,
+    "lo": 0.7,
+    "hi": 0.9
+   },
+   {
+    "term": "city",
+    "label": "City vs rural",
+    "or_": 1.2,
+    "lo": 0.9,
+    "hi": 1.6
+   },
+   {
+    "term": "suburb",
+    "label": "Suburb vs rural",
+    "or_": 1.0,
+    "lo": 0.8,
+    "hi": 1.2
+   },
+   {
+    "term": "town",
+    "label": "Town vs rural",
+    "or_": 1.0,
+    "lo": 0.7,
+    "hi": 1.3
+   }
+  ],
+  "wald": {
+   "chi2": 1.0,
+   "df": 3,
+   "p": 0.8
+  }
+ },
+ "mn_features": [
+  {
+   "code": "demo_0",
+   "label": "Prohibited action",
+   "dimension": "permissions",
+   "present": 8,
+   "absent": 0,
+   "held": 0
+  },
+  {
+   "code": "demo_1",
+   "label": "Authorized action",
+   "dimension": "permissions",
+   "present": 7,
+   "absent": 0,
+   "held": 1
+  },
+  {
+   "code": "demo_2",
+   "label": "Approval gate",
+   "dimension": "permissions",
+   "present": 6,
+   "absent": 2,
+   "held": 0
+  },
+  {
+   "code": "demo_3",
+   "label": "Purpose: reasoning",
+   "dimension": "learning_purposes",
+   "present": 5,
+   "absent": 2,
+   "held": 1
+  },
+  {
+   "code": "demo_4",
+   "label": "Purpose: AI literacy",
+   "dimension": "learning_purposes",
+   "present": 4,
+   "absent": 4,
+   "held": 0
+  },
+  {
+   "code": "demo_5",
+   "label": "Professional learning",
+   "dimension": "teacher_support",
+   "present": 4,
+   "absent": 2,
+   "held": 2
+  },
+  {
+   "code": "demo_6",
+   "label": "Time or funding",
+   "dimension": "teacher_support",
+   "present": 0,
+   "absent": 8,
+   "held": 0
+  },
+  {
+   "code": "demo_7",
+   "label": "Data privacy",
+   "dimension": "safeguards",
+   "present": 8,
+   "absent": 0,
+   "held": 0
+  },
+  {
+   "code": "demo_8",
+   "label": "Committee oversight",
+   "dimension": "governance",
+   "present": 3,
+   "absent": 4,
+   "held": 1
+  },
+  {
+   "code": "demo_9",
+   "label": "Connected workflow",
+   "dimension": "instruction",
+   "present": 0,
+   "absent": 8,
+   "held": 0
+  }
+ ],
+ "mn_contrasts": {
+  "different": 10,
+  "same": 20,
+  "held": 2
+ },
+ "relations": [
+  {
+   "type": "attributed_derivation",
+   "count": 3
+  },
+  {
+   "type": "shared_language",
+   "count": 3
+  },
+  {
+   "type": "joint_production",
+   "count": 1
+  },
+  {
+   "type": "offered_dissemination",
+   "count": 1
+  }
+ ],
+ "claims": [
+  {
+   "id": "V1",
+   "claim": "Districts searched (demo)",
+   "reported": 1000,
+   "recomputed": 1000,
+   "source_table": "demo",
+   "manuscript_location": "demo",
+   "status": "verified",
+   "note": "Demo row."
+  },
+  {
+   "id": "M_log2enr",
+   "claim": "Odds ratio, enrollment (demo)",
+   "reported": [
+    1.5,
+    1.3,
+    1.7
+   ],
+   "recomputed": [
+    1.5,
+    1.3,
+    1.7
+   ],
+   "source_table": "demo",
+   "manuscript_location": "demo",
+   "status": "verified",
+   "note": "Demo row."
+  },
+  {
+   "id": "L3",
+   "claim": "Pairs at alternative cutoffs (demo)",
+   "reported": [
+    100,
+    50
+   ],
+   "recomputed": null,
+   "source_table": "demo",
+   "manuscript_location": "demo",
+   "status": "verified_package_log",
+   "note": "Demo row."
+  },
+  {
+   "id": "E3",
+   "claim": "Edition word counts (demo)",
+   "reported": null,
+   "recomputed": null,
+   "source_table": "demo",
+   "manuscript_location": "demo",
+   "status": "unverified",
+   "note": "Demo row."
+  }
+ ],
+ "episodes": [
+  {
+   "id": "EP-D1",
+   "title": "Demo: adoption sequence",
+   "actor": "Demo District 1",
+   "state": null,
+   "kind": "authorization",
+   "lenses": [
+    "institutional"
+   ],
+   "steps": [
+    [
+     "Step 1",
+     "Committee review"
+    ],
+    [
+     "Step 2",
+     "First reading"
+    ],
+    [
+     "Step 3",
+     "Adoption"
+    ]
+   ],
+   "shows": "Placeholder episode showing the card layout.",
+   "limits": "Placeholder limit.",
+   "refs": "demo",
+   "claim_ids": [],
+   "status": "register_cited"
+  },
+  {
+   "id": "EP-D2",
+   "title": "Demo: credited source adapted",
+   "actor": "Demo District 2",
+   "state": null,
+   "kind": "derivation",
+   "lenses": [
+    "mobility",
+    "diffusion"
+   ],
+   "steps": [
+    [
+     "Step 1",
+     "Source published"
+    ],
+    [
+     "Step 2",
+     "Local adaptation"
+    ]
+   ],
+   "shows": "Placeholder episode.",
+   "limits": "Placeholder limit.",
+   "refs": "demo",
+   "claim_ids": [],
+   "status": "register_cited"
+  },
+  {
+   "id": "EP-D3",
+   "title": "Demo: edition change",
+   "actor": "Demo Organization",
+   "state": null,
+   "kind": "edition-change",
+   "lenses": [
+    "institutional",
+    "mobility"
+   ],
+   "steps": [
+    [
+     "Edition 1",
+     "Rule A"
+    ],
+    [
+     "Edition 2",
+     "Rule B"
+    ]
+   ],
+   "shows": "Placeholder episode.",
+   "limits": "Placeholder limit.",
+   "refs": "demo",
+   "claim_ids": [],
+   "status": "register_cited"
+  }
+ ]
+}
