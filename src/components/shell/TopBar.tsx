@@ -2,7 +2,7 @@ import React from "react";
 import { Btn, SVGIcon, TextField } from "../ui";
 import "./TopBar.css";
 
-export type TopBarView = "map-view" | "compare" | "policy-stage" | "source-library" | "methodology";
+export type TopBarView = "map-view" | "findings" | "compare" | "policy-stage" | "source-library" | "methodology";
 
 export interface TopBarSession {
   displayName: string;
@@ -27,6 +27,7 @@ export interface TopBarProps {
 
 const TABS: Array<{ id: TopBarView; label: string }> = [
   { id: "map-view", label: "Map view" },
+  { id: "findings", label: "Findings" },
   { id: "compare", label: "Compare regions" },
   { id: "policy-stage", label: "Policy timeline" },
   { id: "source-library", label: "Source library" },

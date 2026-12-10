@@ -31,6 +31,8 @@ import {
   BriefPanel,
   CompareView as CompareViewNew,
   DetailsPanel,
+  FindingsView,
+  ProvenancePanel,
   MethodView,
   SourceView as SourceViewNew,
   TimelineView as TimelineViewNew,
@@ -53,6 +55,7 @@ type CoverageFilter = "all" | "coded" | "queued";
 type AppPage = "landing" | "dashboard" | "projectoverview" | "developer" | "receipts";
 type NavSection =
   | "map-view"
+  | "findings"
   | "compare"
   | "policy-stage"
   | "source-library"
@@ -80,6 +83,7 @@ function getActiveSectionFromHash(hash: string): NavSection {
   const normalized = hash.replace(/^#/, "");
 
   switch (normalized) {
+    case "findings":
     case "compare":
     case "policy-stage":
     case "source-library":
@@ -722,7 +726,7 @@ function App() {
         />
 
         <main className="aied-app__main">
-          <div className="aied-workspace">
+          <div className={`aied-workspace${activeSection === "findings" ? " aied-workspace--wide" : ""}`}>
             <aside className="aied-inspector" aria-label={`${selectedRecord.stateName} inspector`}>
               <header className="aied-inspector__header">
                 <div className="aied-inspector__state-row">
@@ -780,7 +784,10 @@ function App() {
                 <DistrictLayerPanel stateAbbr={selectedRecord.stateAbbr} />
 
                 {inspectorTab === "brief" && (
-                  <BriefPanel state={toDisplayState(selectedRecord)} />
+                  <>
+                    <BriefPanel state={toDisplayState(selectedRecord)} />
+                    <ProvenancePanel stateAbbr={selectedRecord.stateAbbr} />
+                  </>
                 )}
 
                 {inspectorTab === "activity" && (
@@ -905,6 +912,7 @@ function App() {
                       <SourceViewNew records={codedRecords} onSelectState={selectState} />
                     )}
                     {activeSection === "methodology" && <MethodView />}
+                    {activeSection === "findings" && <FindingsView />}
                     {activeSection === "table-view" && (
                       <PolicyTable records={filteredRecords} selectedState={selectedState} onSelect={selectState} />
                     )}

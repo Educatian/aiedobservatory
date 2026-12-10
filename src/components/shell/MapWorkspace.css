@@ -349,3 +349,23 @@
     max-height: 50vh;
   }
 }
+
+/* Findings reads as a full page: the state inspector steps aside. */
+.aied-workspace.aied-workspace--wide { grid-template-columns: 1fr; grid-template-rows: 1fr; }
+.aied-workspace--wide > .aied-inspector { display: none; }
+
+@media (max-width: 600px) {
+  .aied-section-overlay__body { padding: 20px 16px; }
+}
+
+/* Grid tracks must be allowed to shrink below their content's min-content width. */
+.aied-workspace { grid-template-columns: var(--aied-inspector-w) minmax(0, 1fr); }
+.aied-workspace.aied-workspace--wide { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 1080px) { .aied-workspace { grid-template-columns: 320px minmax(0, 1fr); } }
+@media (max-width: 840px) { .aied-workspace, .aied-workspace.aied-workspace--wide { grid-template-columns: minmax(0, 1fr); } }
+
+/* Phone: compact legend (ramp + end labels only) so the map stays readable. */
+@media (max-width: 600px) {
+  .aied-legend { min-width: 0; max-width: 168px; padding: 8px 10px; left: 8px; bottom: 8px; border-radius: 6px; }
+  .aied-legend__buckets { display: none; }
+}

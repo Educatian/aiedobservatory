@@ -15,10 +15,9 @@ function confidencePercent(c: DisplayState["confidence"]): string {
   return c === "High" ? "95%" : c === "Moderate" ? "85%" : "70%";
 }
 
-function scoreColor(score: number): string {
-  if (score >= 3) return "var(--purple-60)";
-  if (score >= 2) return "var(--blue-60)";
-  return "var(--cyan-50)";
+/* One hue for every domain score: bar length carries the magnitude. */
+function scoreColor(_score: number): string {
+  return "var(--aied-ink-accent)";
 }
 
 const BriefPanel: React.FC<BriefPanelProps> = ({ state }) => {

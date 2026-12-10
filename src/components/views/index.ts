@@ -17,3 +17,6 @@ export { default as SourceView } from "./SourceView";
 export type { SourceViewProps } from "./SourceView";
 
 export { default as MethodView } from "./MethodView";
+
+export { default as FindingsView } from "./FindingsView";
+export { default as ProvenancePanel } from "./ProvenancePanel";
